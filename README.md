@@ -41,7 +41,9 @@ The [MCP helper](lib/mcp.mjs) shows the JSON request sequence for these two endp
 
 Keep test and live connections separate. Use fictional data during testing. The hosted sandbox can save test records and contact configured webhooks. The fixed demonstrations use sample data.
 
-- **MCP** — The public server is `https://theletterpilot.com/api/mcp`. Follow the [connection guide](https://theletterpilot.com/mcp) for your client. Discover available tools at runtime. Confirm the document, addresses and total with the sender before checkout, or enforce the account owner's explicit spending authorization for an agent.
+- **MCP** — For new live connections, use Streamable HTTP at `https://mcp.theletterpilot.com`. Guest connections have 13 tools. A registered OAuth client can request account access for this URL. After authorization, run `tools/list` again for the full catalog of up to 49 tools. Each tool checks your permissions.
+- **Existing connections** — ChatGPT and other clients using `https://theletterpilot.com/api/mcp` can keep that URL. Switching URLs requires a separate authorization. Claude and Agent Mail have their own endpoints in the [connection guide](https://theletterpilot.com/mcp).
+- **Checkout** — Confirm the document, addresses and total with the sender before checkout, or enforce the account owner's explicit spending authorization for an agent.
 - **REST** — See the [developer guide](https://theletterpilot.com/developers) for permissions and request formats. Store scoped credentials on your server.
 - **x402** — The example stops after a public GET. For real mail, independently check [live discovery](https://theletterpilot.com/api/v1/machine/letters) for `test: false`, USDC enabled and Base (`eip155:8453`). Stop on any mismatch. Verify the destination, amount and authorization before signing. A live payment can spend real funds and release physical mail.
 
